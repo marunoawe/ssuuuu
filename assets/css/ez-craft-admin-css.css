@@ -1,0 +1,789 @@
+/**
+ * EZ CRAFT勤怠管理システム - 管理画面スタイルシート
+ * Version: 1.0.0
+ * モダンでプロフェッショナルなIT企業向けデザイン
+ */
+
+/* ===============================================
+   カラーパレット & CSS変数
+   =============================================== */
+:root {
+    /* メインカラー */
+    --ez-primary: #4A90E2;
+    --ez-primary-dark: #357ABD;
+    --ez-primary-light: #6BA3E9;
+    --ez-secondary: #7B68EE;
+    --ez-accent: #00D4FF;
+    
+    /* グラデーション */
+    --ez-gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --ez-gradient-success: linear-gradient(135deg, #00d2ff 0%, #3a47d5 100%);
+    --ez-gradient-info: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    
+    /* ステータスカラー */
+    --ez-success: #10B981;
+    --ez-warning: #F59E0B;
+    --ez-error: #EF4444;
+    --ez-info: #3B82F6;
+    
+    /* ニュートラルカラー */
+    --ez-dark: #1F2937;
+    --ez-gray-dark: #374151;
+    --ez-gray: #6B7280;
+    --ez-gray-light: #E5E7EB;
+    --ez-light: #F9FAFB;
+    --ez-white: #FFFFFF;
+    
+    /* シャドウ */
+    --ez-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --ez-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --ez-shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    --ez-shadow-xl: 0 20px 40px -10px rgba(0, 0, 0, 0.15);
+    
+    /* アニメーション */
+    --ez-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ===============================================
+   基本スタイル
+   =============================================== */
+.ezcraft-attendance-admin {
+    font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: var(--ez-dark);
+    line-height: 1.6;
+}
+
+.ezcraft-attendance-admin * {
+    box-sizing: border-box;
+}
+
+/* ===============================================
+   管理画面ラッパー
+   =============================================== */
+.ez-admin-wrapper {
+    max-width: 1400px;
+    margin: 20px auto;
+    padding: 0 20px;
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===============================================
+   ヘッダー
+   =============================================== */
+.ez-admin-header {
+    background: var(--ez-gradient-primary);
+    color: var(--ez-white);
+    padding: 30px;
+    border-radius: 16px;
+    margin-bottom: 30px;
+    box-shadow: var(--ez-shadow-lg);
+    position: relative;
+    overflow: hidden;
+}
+
+.ez-admin-header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 40%;
+    height: 200%;
+    background: rgba(255, 255, 255, 0.1);
+    transform: rotate(45deg);
+}
+
+.ez-admin-header h1 {
+    font-size: 32px;
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: 0.5px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.ez-admin-subtitle {
+    font-size: 14px;
+    opacity: 0.9;
+    margin-top: 8px;
+}
+
+/* ===============================================
+   ダッシュボードカード
+   =============================================== */
+.ez-dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    margin-bottom: 30px;
+}
+
+.ez-card {
+    background: var(--ez-white);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--ez-shadow);
+    transition: var(--ez-transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.ez-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--ez-shadow-xl);
+}
+
+.ez-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--ez-gray-light);
+}
+
+.ez-card-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ez-dark);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ez-card-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--ez-gradient-primary);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ez-white);
+    font-size: 20px;
+}
+
+/* ===============================================
+   統計カード
+   =============================================== */
+.ez-stat-card {
+    background: var(--ez-white);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--ez-shadow);
+    transition: var(--ez-transition);
+}
+
+.ez-stat-card:hover {
+    transform: scale(1.02);
+}
+
+.ez-stat-value {
+    font-size: 36px;
+    font-weight: 700;
+    background: var(--ez-gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 10px 0;
+}
+
+.ez-stat-label {
+    color: var(--ez-gray);
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.ez-stat-change {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+.ez-stat-change.positive {
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--ez-success);
+}
+
+.ez-stat-change.negative {
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--ez-error);
+}
+
+/* ===============================================
+   テーブルスタイル
+   =============================================== */
+.ez-table-container {
+    background: var(--ez-white);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--ez-shadow);
+    overflow-x: auto;
+}
+
+.ez-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.ez-table thead {
+    background: var(--ez-light);
+}
+
+.ez-table th {
+    text-align: left;
+    padding: 16px;
+    font-weight: 600;
+    color: var(--ez-gray-dark);
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid var(--ez-gray-light);
+}
+
+.ez-table td {
+    padding: 16px;
+    color: var(--ez-dark);
+    border-bottom: 1px solid var(--ez-gray-light);
+    transition: var(--ez-transition);
+}
+
+.ez-table tbody tr {
+    transition: var(--ez-transition);
+}
+
+.ez-table tbody tr:hover {
+    background: var(--ez-light);
+}
+
+.ez-table tbody tr:hover td {
+    color: var(--ez-primary);
+}
+
+/* ===============================================
+   ボタンスタイル
+   =============================================== */
+.ez-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--ez-transition);
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+}
+
+.ez-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.ez-btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.ez-btn-primary {
+    background: var(--ez-gradient-primary);
+    color: var(--ez-white);
+    box-shadow: 0 4px 14px 0 rgba(74, 144, 226, 0.3);
+}
+
+.ez-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px 0 rgba(74, 144, 226, 0.4);
+}
+
+.ez-btn-secondary {
+    background: var(--ez-gray-light);
+    color: var(--ez-gray-dark);
+}
+
+.ez-btn-secondary:hover {
+    background: var(--ez-gray);
+    color: var(--ez-white);
+}
+
+.ez-btn-success {
+    background: var(--ez-gradient-success);
+    color: var(--ez-white);
+    box-shadow: 0 4px 14px 0 rgba(16, 185, 129, 0.3);
+}
+
+.ez-btn-danger {
+    background: linear-gradient(135deg, #f93b1d 0%, #ea1e63 100%);
+    color: var(--ez-white);
+}
+
+.ez-btn-outline {
+    background: transparent;
+    border: 2px solid var(--ez-primary);
+    color: var(--ez-primary);
+}
+
+.ez-btn-outline:hover {
+    background: var(--ez-primary);
+    color: var(--ez-white);
+}
+
+.ez-btn-sm {
+    padding: 8px 16px;
+    font-size: 12px;
+}
+
+.ez-btn-lg {
+    padding: 16px 32px;
+    font-size: 16px;
+}
+
+/* ===============================================
+   フォーム要素
+   =============================================== */
+.ez-form-group {
+    margin-bottom: 24px;
+}
+
+.ez-form-label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--ez-gray-dark);
+    font-size: 14px;
+}
+
+.ez-form-control {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid var(--ez-gray-light);
+    border-radius: 8px;
+    font-size: 14px;
+    transition: var(--ez-transition);
+    background: var(--ez-white);
+}
+
+.ez-form-control:focus {
+    outline: none;
+    border-color: var(--ez-primary);
+    box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+}
+
+.ez-form-control::placeholder {
+    color: var(--ez-gray);
+}
+
+select.ez-form-control {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236B7280' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    padding-right: 40px;
+}
+
+textarea.ez-form-control {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* ===============================================
+   チェックボックス & ラジオボタン
+   =============================================== */
+.ez-checkbox,
+.ez-radio {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+    cursor: pointer;
+}
+
+.ez-checkbox input[type="checkbox"],
+.ez-radio input[type="radio"] {
+    width: 20px;
+    height: 20px;
+    margin-right: 12px;
+    cursor: pointer;
+}
+
+/* ===============================================
+   バッジ
+   =============================================== */
+.ez-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.ez-badge-primary {
+    background: rgba(74, 144, 226, 0.1);
+    color: var(--ez-primary);
+}
+
+.ez-badge-success {
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--ez-success);
+}
+
+.ez-badge-warning {
+    background: rgba(245, 158, 11, 0.1);
+    color: var(--ez-warning);
+}
+
+.ez-badge-danger {
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--ez-error);
+}
+
+/* ===============================================
+   アラート
+   =============================================== */
+.ez-alert {
+    padding: 16px 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(-20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.ez-alert-success {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(16, 185, 129, 0.05) 100%);
+    border-left: 4px solid var(--ez-success);
+    color: var(--ez-success);
+}
+
+.ez-alert-error {
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.1) 0%, rgba(239, 68, 68, 0.05) 100%);
+    border-left: 4px solid var(--ez-error);
+    color: var(--ez-error);
+}
+
+.ez-alert-warning {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.1) 0%, rgba(245, 158, 11, 0.05) 100%);
+    border-left: 4px solid var(--ez-warning);
+    color: var(--ez-warning);
+}
+
+.ez-alert-info {
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(59, 130, 246, 0.05) 100%);
+    border-left: 4px solid var(--ez-info);
+    color: var(--ez-info);
+}
+
+/* ===============================================
+   モーダル
+   =============================================== */
+.ez-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.ez-modal {
+    background: var(--ez-white);
+    border-radius: 16px;
+    padding: 32px;
+    max-width: 600px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: var(--ez-shadow-xl);
+    animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.ez-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--ez-gray-light);
+}
+
+.ez-modal-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--ez-dark);
+}
+
+.ez-modal-close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: var(--ez-gray);
+    cursor: pointer;
+    transition: var(--ez-transition);
+}
+
+.ez-modal-close:hover {
+    color: var(--ez-error);
+}
+
+/* ===============================================
+   タブ
+   =============================================== */
+.ez-tabs {
+    border-bottom: 2px solid var(--ez-gray-light);
+    margin-bottom: 24px;
+}
+
+.ez-tab-list {
+    display: flex;
+    gap: 8px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.ez-tab {
+    padding: 12px 24px;
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    color: var(--ez-gray);
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--ez-transition);
+    position: relative;
+}
+
+.ez-tab:hover {
+    color: var(--ez-primary);
+}
+
+.ez-tab.active {
+    color: var(--ez-primary);
+    border-bottom-color: var(--ez-primary);
+}
+
+.ez-tab.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--ez-gradient-primary);
+}
+
+/* ===============================================
+   プログレスバー
+   =============================================== */
+.ez-progress {
+    background: var(--ez-gray-light);
+    border-radius: 10px;
+    height: 10px;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+.ez-progress-bar {
+    height: 100%;
+    background: var(--ez-gradient-primary);
+    border-radius: 10px;
+    transition: width 0.6s ease-out;
+    position: relative;
+    overflow: hidden;
+}
+
+.ez-progress-bar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.3),
+        transparent
+    );
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+/* ===============================================
+   ローディングスピナー
+   =============================================== */
+.ez-spinner {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    border: 4px solid var(--ez-gray-light);
+    border-top-color: var(--ez-primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.ez-loading-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px;
+    gap: 16px;
+}
+
+.ez-loading-text {
+    color: var(--ez-gray);
+    font-size: 14px;
+}
+
+/* ===============================================
+   レスポンシブデザイン
+   =============================================== */
+@media (max-width: 768px) {
+    .ez-admin-wrapper {
+        padding: 0 15px;
+    }
+    
+    .ez-admin-header {
+        padding: 20px;
+    }
+    
+    .ez-admin-header h1 {
+        font-size: 24px;
+    }
+    
+    .ez-dashboard-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    
+    .ez-table-container {
+        padding: 16px;
+    }
+    
+    .ez-table {
+        font-size: 14px;
+    }
+    
+    .ez-table th,
+    .ez-table td {
+        padding: 12px 8px;
+    }
+    
+    .ez-modal {
+        width: 95%;
+        padding: 24px;
+    }
+    
+    .ez-btn {
+        width: 100%;
+    }
+    
+    .ez-tab-list {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+@media (max-width: 480px) {
+    .ez-stat-value {
+        font-size: 28px;
+    }
+    
+    .ez-card {
+        padding: 16px;
+    }
+}
+
+/* ===============================================
+   印刷用スタイル
+   =============================================== */
+@media print {
+    .ez-btn,
+    .ez-modal-overlay,
+    .ez-alert {
+        display: none !important;
+    }
+    
+    .ez-admin-header {
+        background: none;
+        color: var(--ez-dark);
+        box-shadow: none;
+    }
+    
+    .ez-card {
+        box-shadow: none;
+        border: 1px solid var(--ez-gray-light);
+    }
+}

@@ -1,0 +1,960 @@
+/**
+ * EZ CRAFT勤怠管理システム - 社員画面スタイルシート
+ * Version: 1.0.0
+ * モバイルファースト・レスポンシブデザイン
+ */
+
+/* ===============================================
+   リセットとベース設定
+   =============================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* ===============================================
+   CSS変数定義
+   =============================================== */
+:root {
+    /* ブランドカラー */
+    --ez-brand: #5E3FBE;
+    --ez-brand-light: #7C5CE6;
+    --ez-brand-dark: #4A2E9E;
+    
+    /* アクセントカラー */
+    --ez-accent: #00BFA6;
+    --ez-accent-light: #00E5CC;
+    --ez-accent-dark: #00A08A;
+    
+    /* グラデーション */
+    --ez-gradient-main: linear-gradient(135deg, #5E3FBE 0%, #00BFA6 100%);
+    --ez-gradient-button: linear-gradient(135deg, #7C5CE6 0%, #00E5CC 100%);
+    --ez-gradient-success: linear-gradient(135deg, #00BFA6 0%, #00E5CC 100%);
+    
+    /* 状態カラー */
+    --ez-success: #4CAF50;
+    --ez-warning: #FF9800;
+    --ez-error: #F44336;
+    --ez-info: #2196F3;
+    
+    /* グレースケール */
+    --ez-text-primary: #212121;
+    --ez-text-secondary: #757575;
+    --ez-text-disabled: #BDBDBD;
+    --ez-border: #E0E0E0;
+    --ez-background: #F5F5F5;
+    --ez-surface: #FFFFFF;
+    
+    /* シャドウ */
+    --ez-shadow-sm: 0 2px 4px rgba(0,0,0,0.1);
+    --ez-shadow-md: 0 4px 8px rgba(0,0,0,0.15);
+    --ez-shadow-lg: 0 8px 16px rgba(0,0,0,0.2);
+    --ez-shadow-float: 0 12px 24px rgba(94, 63, 190, 0.3);
+    
+    /* アニメーション */
+    --ez-transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --ez-transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --ez-transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    /* セーフエリア（iPhoneノッチ対応） */
+    --safe-area-inset-top: env(safe-area-inset-top);
+    --safe-area-inset-bottom: env(safe-area-inset-bottom);
+}
+
+/* ダークモード対応 */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --ez-text-primary: #FFFFFF;
+        --ez-text-secondary: #B0B0B0;
+        --ez-text-disabled: #616161;
+        --ez-border: #424242;
+        --ez-background: #121212;
+        --ez-surface: #1E1E1E;
+    }
+}
+
+/* ===============================================
+   ボディと基本レイアウト
+   =============================================== */
+body.ezcraft-public {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans JP', Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--ez-text-primary);
+    background: var(--ez-background);
+    min-height: 100vh;
+    min-height: -webkit-fill-available;
+    padding-top: var(--safe-area-inset-top);
+    padding-bottom: var(--safe-area-inset-bottom);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===============================================
+   ログイン画面
+   =============================================== */
+.ez-login-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: var(--ez-gradient-main);
+    padding: 20px;
+}
+
+.ez-login-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    max-width: 400px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.ez-login-logo {
+    width: 120px;
+    height: 120px;
+    background: var(--ez-surface);
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 30px;
+    box-shadow: var(--ez-shadow-lg);
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.ez-login-logo img {
+    width: 80%;
+    height: auto;
+}
+
+.ez-login-title {
+    color: white;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-align: center;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+.ez-login-subtitle {
+    color: rgba(255,255,255,0.9);
+    font-size: 14px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.ez-login-form {
+    background: var(--ez-surface);
+    border-radius: 20px;
+    padding: 30px;
+    width: 100%;
+    box-shadow: var(--ez-shadow-float);
+    animation: slideUp 0.5s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===============================================
+   フォーム要素（モバイル最適化）
+   =============================================== */
+.ez-form-group {
+    margin-bottom: 20px;
+}
+
+.ez-form-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ez-text-secondary);
+    margin-bottom: 8px;
+}
+
+.ez-form-input {
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 16px; /* iOSのズーム防止 */
+    border: 2px solid var(--ez-border);
+    border-radius: 12px;
+    background: var(--ez-surface);
+    transition: var(--ez-transition-fast);
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.ez-form-input:focus {
+    outline: none;
+    border-color: var(--ez-brand);
+    box-shadow: 0 0 0 4px rgba(94, 63, 190, 0.1);
+}
+
+.ez-form-input::placeholder {
+    color: var(--ez-text-disabled);
+}
+
+/* パスワード入力フィールド */
+.ez-password-wrapper {
+    position: relative;
+}
+
+.ez-password-toggle {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--ez-text-secondary);
+    cursor: pointer;
+    padding: 4px;
+}
+
+/* ===============================================
+   ボタン（モバイル最適化）
+   =============================================== */
+.ez-btn {
+    display: block;
+    width: 100%;
+    padding: 16px 24px;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: center;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: var(--ez-transition-normal);
+    position: relative;
+    overflow: hidden;
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.ez-btn-primary {
+    background: var(--ez-gradient-button);
+    color: white;
+    box-shadow: var(--ez-shadow-md);
+}
+
+.ez-btn-primary:active {
+    transform: scale(0.98);
+    box-shadow: var(--ez-shadow-sm);
+}
+
+.ez-btn-secondary {
+    background: var(--ez-surface);
+    color: var(--ez-brand);
+    border: 2px solid var(--ez-brand);
+}
+
+.ez-btn-secondary:active {
+    background: var(--ez-brand);
+    color: white;
+}
+
+/* リップル効果 */
+.ez-btn .ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.5);
+    transform: scale(0);
+    animation: ripple 0.6s ease-out;
+}
+
+@keyframes ripple {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+/* ===============================================
+   メインナビゲーション（下部固定）
+   =============================================== */
+.ez-bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--ez-surface);
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+    z-index: 1000;
+    padding-bottom: var(--safe-area-inset-bottom);
+}
+
+.ez-nav-list {
+    display: flex;
+    justify-content: space-around;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.ez-nav-item {
+    flex: 1;
+}
+
+.ez-nav-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 5px;
+    color: var(--ez-text-secondary);
+    text-decoration: none;
+    transition: var(--ez-transition-fast);
+}
+
+.ez-nav-link.active {
+    color: var(--ez-brand);
+}
+
+.ez-nav-icon {
+    font-size: 24px;
+    margin-bottom: 4px;
+}
+
+.ez-nav-label {
+    font-size: 11px;
+    font-weight: 500;
+}
+
+/* ===============================================
+   タイムカード打刻画面
+   =============================================== */
+.ez-punch-container {
+    padding: 20px;
+    padding-bottom: 80px; /* ナビゲーション分の余白 */
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.ez-clock-display {
+    background: var(--ez-gradient-main);
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 30px;
+    text-align: center;
+    color: white;
+    box-shadow: var(--ez-shadow-lg);
+}
+
+.ez-current-time {
+    font-size: 48px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    font-variant-numeric: tabular-nums;
+}
+
+.ez-current-date {
+    font-size: 16px;
+    opacity: 0.9;
+}
+
+.ez-punch-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 30px;
+}
+
+.ez-punch-btn {
+    aspect-ratio: 1;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: var(--ez-transition-normal);
+    position: relative;
+    overflow: hidden;
+}
+
+.ez-punch-btn-in {
+    background: linear-gradient(135deg, #4CAF50 0%, #81C784 100%);
+    color: white;
+    box-shadow: 0 8px 20px rgba(76, 175, 80, 0.3);
+}
+
+.ez-punch-btn-out {
+    background: linear-gradient(135deg, #F44336 0%, #EF5350 100%);
+    color: white;
+    box-shadow: 0 8px 20px rgba(244, 67, 54, 0.3);
+}
+
+.ez-punch-btn:active {
+    transform: scale(0.95);
+}
+
+.ez-punch-btn-icon {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.ez-punch-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ===============================================
+   業務報告画面
+   =============================================== */
+.ez-report-container {
+    padding: 20px;
+    padding-bottom: 80px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.ez-report-header {
+    background: var(--ez-surface);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: var(--ez-shadow-sm);
+}
+
+.ez-report-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ez-text-primary);
+    margin-bottom: 5px;
+}
+
+.ez-report-date {
+    color: var(--ez-text-secondary);
+    font-size: 14px;
+}
+
+.ez-report-form {
+    background: var(--ez-surface);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: var(--ez-shadow-sm);
+}
+
+.ez-form-textarea {
+    width: 100%;
+    min-height: 120px;
+    padding: 14px;
+    font-size: 16px;
+    font-family: inherit;
+    border: 2px solid var(--ez-border);
+    border-radius: 12px;
+    resize: vertical;
+    transition: var(--ez-transition-fast);
+}
+
+.ez-form-textarea:focus {
+    outline: none;
+    border-color: var(--ez-brand);
+    box-shadow: 0 0 0 4px rgba(94, 63, 190, 0.1);
+}
+
+/* ===============================================
+   勤怠履歴画面
+   =============================================== */
+.ez-attendance-container {
+    padding: 20px;
+    padding-bottom: 80px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.ez-month-selector {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--ez-surface);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 20px;
+    box-shadow: var(--ez-shadow-sm);
+}
+
+.ez-month-btn {
+    background: none;
+    border: none;
+    color: var(--ez-brand);
+    font-size: 24px;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 8px;
+    transition: var(--ez-transition-fast);
+}
+
+.ez-month-btn:active {
+    background: var(--ez-background);
+}
+
+.ez-month-display {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ez-text-primary);
+}
+
+.ez-attendance-list {
+    background: var(--ez-surface);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--ez-shadow-sm);
+}
+
+.ez-attendance-item {
+    padding: 16px;
+    border-bottom: 1px solid var(--ez-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: var(--ez-transition-fast);
+}
+
+.ez-attendance-item:active {
+    background: var(--ez-background);
+}
+
+.ez-attendance-item:last-child {
+    border-bottom: none;
+}
+
+.ez-attendance-date {
+    font-weight: 600;
+    color: var(--ez-text-primary);
+    margin-bottom: 4px;
+}
+
+.ez-attendance-time {
+    font-size: 14px;
+    color: var(--ez-text-secondary);
+}
+
+.ez-attendance-status {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.ez-status-present {
+    background: rgba(76, 175, 80, 0.1);
+    color: var(--ez-success);
+}
+
+.ez-status-late {
+    background: rgba(255, 152, 0, 0.1);
+    color: var(--ez-warning);
+}
+
+.ez-status-absence {
+    background: rgba(244, 67, 54, 0.1);
+    color: var(--ez-error);
+}
+
+/* ===============================================
+   プロフィール画面
+   =============================================== */
+.ez-profile-container {
+    padding: 20px;
+    padding-bottom: 80px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.ez-profile-header {
+    background: var(--ez-gradient-main);
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 20px;
+    text-align: center;
+    color: white;
+    box-shadow: var(--ez-shadow-lg);
+}
+
+.ez-profile-avatar {
+    width: 100px;
+    height: 100px;
+    background: white;
+    border-radius: 50%;
+    margin: 0 auto 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    color: var(--ez-brand);
+}
+
+.ez-profile-name {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.ez-profile-code {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.ez-profile-form {
+    background: var(--ez-surface);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: var(--ez-shadow-sm);
+}
+
+.ez-profile-section {
+    margin-bottom: 24px;
+}
+
+.ez-profile-section-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ez-text-secondary);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* ===============================================
+   モーダル・ポップアップ
+   =============================================== */
+.ez-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 9999;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.ez-modal {
+    background: var(--ez-surface);
+    border-radius: 20px 20px 0 0;
+    padding: 20px;
+    padding-bottom: calc(20px + var(--safe-area-inset-bottom));
+    width: 100%;
+    max-width: 500px;
+    max-height: 80vh;
+    overflow-y: auto;
+    animation: slideUpModal 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUpModal {
+    from {
+        transform: translateY(100%);
+    }
+    to {
+        transform: translateY(0);
+    }
+}
+
+.ez-modal-handle {
+    width: 40px;
+    height: 4px;
+    background: var(--ez-border);
+    border-radius: 2px;
+    margin: 0 auto 20px;
+}
+
+.ez-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.ez-modal-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ez-text-primary);
+}
+
+.ez-modal-close {
+    background: none;
+    border: none;
+    color: var(--ez-text-secondary);
+    font-size: 24px;
+    cursor: pointer;
+    padding: 4px;
+}
+
+/* ===============================================
+   トースト通知
+   =============================================== */
+.ez-toast {
+    position: fixed;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--ez-surface);
+    padding: 16px 24px;
+    border-radius: 50px;
+    box-shadow: var(--ez-shadow-lg);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 10000;
+    animation: toastSlideUp 0.3s ease-out;
+}
+
+@keyframes toastSlideUp {
+    from {
+        transform: translate(-50%, 100%);
+        opacity: 0;
+    }
+    to {
+        transform: translate(-50%, 0);
+        opacity: 1;
+    }
+}
+
+.ez-toast-icon {
+    font-size: 20px;
+}
+
+.ez-toast-message {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.ez-toast-success {
+    background: var(--ez-success);
+    color: white;
+}
+
+.ez-toast-error {
+    background: var(--ez-error);
+    color: white;
+}
+
+/* ===============================================
+   ローディング状態
+   =============================================== */
+.ez-loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+}
+
+.ez-spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid var(--ez-border);
+    border-top-color: var(--ez-brand);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.ez-skeleton {
+    background: linear-gradient(
+        90deg,
+        var(--ez-border) 25%,
+        var(--ez-background) 50%,
+        var(--ez-border) 75%
+    );
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+/* ===============================================
+   プルトゥリフレッシュ
+   =============================================== */
+.ez-pull-to-refresh {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translateY(-100%);
+    transition: transform 0.3s;
+}
+
+.ez-pull-to-refresh.active {
+    transform: translateY(0);
+}
+
+/* ===============================================
+   タブレット対応
+   =============================================== */
+@media (min-width: 768px) {
+    .ez-punch-buttons {
+        max-width: 400px;
+        margin: 0 auto 30px;
+    }
+    
+    .ez-bottom-nav {
+        max-width: 768px;
+        left: 50%;
+        transform: translateX(-50%);
+        border-radius: 20px 20px 0 0;
+    }
+    
+    .ez-modal {
+        border-radius: 20px;
+        margin: 20px;
+        animation: scaleIn 0.3s ease-out;
+    }
+    
+    @keyframes scaleIn {
+        from {
+            transform: scale(0.9);
+            opacity: 0;
+        }
+        to {
+            transform: scale(1);
+            opacity: 1;
+        }
+    }
+}
+
+/* ===============================================
+   デスクトップ対応
+   =============================================== */
+@media (min-width: 1024px) {
+    .ez-login-container {
+        justify-content: center;
+    }
+    
+    .ez-punch-container,
+    .ez-report-container,
+    .ez-attendance-container,
+    .ez-profile-container {
+        padding: 40px;
+    }
+    
+    .ez-bottom-nav {
+        position: static;
+        transform: none;
+        box-shadow: none;
+        background: transparent;
+        max-width: 100%;
+        margin-bottom: 20px;
+    }
+    
+    .ez-nav-list {
+        justify-content: center;
+        gap: 40px;
+    }
+    
+    .ez-nav-link {
+        flex-direction: row;
+        gap: 8px;
+        padding: 12px 24px;
+        border-radius: 12px;
+        background: var(--ez-surface);
+        box-shadow: var(--ez-shadow-sm);
+    }
+    
+    .ez-nav-link:hover {
+        background: var(--ez-gradient-main);
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: var(--ez-shadow-md);
+    }
+    
+    .ez-nav-label {
+        font-size: 14px;
+    }
+}
+
+/* ===============================================
+   印刷対応
+   =============================================== */
+@media print {
+    .ez-bottom-nav,
+    .ez-btn,
+    .ez-modal-overlay {
+        display: none !important;
+    }
+    
+    body.ezcraft-public {
+        background: white;
+    }
+    
+    .ez-attendance-item {
+        page-break-inside: avoid;
+    }
+}
+
+/* ===============================================
+   アクセシビリティ
+   =============================================== */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
